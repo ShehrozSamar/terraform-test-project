@@ -1,0 +1,8 @@
+# Copy this file to terraform.tfvars and fill in your own values.
+# terraform.tfvars is gitignored - never commit real values.
+aws_region    = "us-east-1"
+project_name  = "terraform-test"
+instance_type = "t3.micro"
+ami_id        = "ami-xxxxxxxxxxxxxxxxx" # Amazon Linux 2023 AMI for your region
+key_name      = "my-key-pair"           # existing EC2 key pair name
+admin_cidr    = "203.0.113.10/32"       # your public IP /32
