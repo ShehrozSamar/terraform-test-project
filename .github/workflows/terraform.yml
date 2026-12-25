@@ -1,0 +1,22 @@
+name: Terraform
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Check formatting
+        run: terraform fmt -check -diff
+      - name: Initialize without a backend
+        run: terraform init -backend=false
+      - name: Validate configuration
+        run: terraform validate
