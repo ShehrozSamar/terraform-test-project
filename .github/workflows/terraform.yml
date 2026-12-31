@@ -14,9 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
+        with:
+          # Pinned for reproducible CI. >= 1.7 is required for the
+          # mock_provider support used by the native tests.
+          terraform_version: 1.9.8
+          terraform_wrapper: false
       - name: Check formatting
         run: terraform fmt -check -diff
       - name: Initialize without a backend
         run: terraform init -backend=false
       - name: Validate configuration
         run: terraform validate
+      - name: Run native tests (mocked AWS provider, no credentials needed)
+        run: terraform test
